@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Verification</title>
+    <style>
+        /* Reset & Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #333333;
+            line-height: 1.5;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 700px;
+            width: 100%;
+        }
+
+        /* Header / Logo */
+        .logo-area {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo-black-box {
+            background-color: #000;
+            color: transparent;
+            width: 100px;
+            /* Menyesuaikan blok hitam di gambar */
+            height: 24px;
+            display: inline-block;
+            margin-right: 2px;
+            user-select: none;
+        }
+
+        /* Titles & Text */
+        h1 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+
+        h2 {
+            font-size: 18px;
+            font-weight: 500;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        p {
+            font-size: 14px;
+            color: #4a4a4a;
+            margin-bottom: 15px;
+        }
+
+        /* Cloudflare Widget Mockup */
+        .cloudflare-widget {
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            padding: 12px 16px;
+            display: inline-flex;
+            align-items: center;
+            width: 300px;
+            margin-bottom: 20px;
+            background-color: #fafafa;
+        }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #dcdcdc;
+            border-top: 2px solid #999;
+            border-radius: 50%;
+            margin-right: 15px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .widget-text {
+            font-size: 13px;
+            color: #666;
+            flex-grow: 1;
+        }
+
+        .widget-logo {
+            text-align: right;
+            font-size: 10px;
+            color: #333;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        .widget-logo span {
+            display: block;
+            font-weight: normal;
+            color: #888;
+            font-size: 8px;
+            letter-spacing: 1px;
+        }
+
+        /* Warning Alert */
+        .warning-title {
+            color: #d93025;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .warning-title::before {
+            content: "▲";
+            font-size: 12px;
+            margin-right: 8px;
+        }
+
+        /* Instructions Box */
+        .instruction-box {
+            background-color: #f9f9f9;
+            border: 1px solid #e5e5e5;
+            border-radius: 4px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .instruction-box p {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        /* Step Lists */
+        .steps-list {
+            list-style: none;
+            counter-reset: custom-counter;
+        }
+
+        .steps-list li {
+            counter-increment: custom-counter;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: #333;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .steps-list li::before {
+            content: counter(custom-counter) ".";
+            margin-right: 8px;
+            font-weight: 500;
+        }
+
+        /* Kbd / Keyboard Keys */
+        kbd {
+            background-color: #f1f1f1;
+            border: 1px solid #dcdcdc;
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-family: monospace;
+            font-size: 13px;
+            color: #333;
+            box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+            margin: 0 4px;
+        }
+
+        /* Code Block */
+        .code-container {
+            background-color: #ffffff;
+            border: 1px solid #dcdcdc;
+            border-radius: 6px;
+            padding: 8px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            margin-bottom: 15px;
+        }
+
+        .code-text {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 13px;
+            color: #333;
+        }
+
+        .copy-btn {
+            background-color: #5ba14e;
+            color: white;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.2s;
+        }
+
+        .copy-btn:hover {
+            background-color: #4a8a3e;
+        }
+
+        /* Footer text */
+        .footer-note {
+            font-size: 12px;
+            color: #666;
+            margin-top: 25px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="logo-area">
+            <img src="./Cloudflare_Logo.svg.webp" alt="" srcset="">
+        </div>
+
+        <h1>Verify you are human by completing the action below.</h1>
+
+        <!-- Cloudflare Mockup -->
+        <div class="cloudflare-widget">
+            <div class="spinner"></div>
+            <div class="widget-text">Verifying...</div>
+            <div class="widget-logo">
+                CLOUDFLARE
+                <span>Privacy • Terms</span>
+            </div>
+        </div>
+
+        <h2>binus.com needs to review the security of your connection before proceeding.</h2>
+
+        <div class="warning-title">Unusual Web Traffic Detected</div>
+
+        <p>Our security system has identified irregular web activity originating from your IP address. Automated
+            verification attempts have failed, and we were unable to confirm that you are a legitimate user.</p>
+
+        <!-- Instruction Box -->
+        <div class="instruction-box">
+            <p>To proceed, please follow these steps for your operating system:</p>
+
+            <ol class="steps-list">
+                <li>Press <kbd>Windows</kbd> + <kbd>R</kbd> to open Run Box.</li>
+                <li>
+                    Copy this Command to verify your You are not robot:
+                </li>
+                <div class="code-container">
+                    <span class="code-text">'I am not a robot: Cloudflare Verification ID: 715921'</span>
+                </div>
+                <li>and press <kbd>Entter</kbd>.
+                </li>
+            </ol>
+        </div>
+
+        <p class="footer-note">This manual verification step helps us ensure that your connection is secure and not part
+            of an automated request. If you fail to complete this step, access to certain features may be temporarily
+            restricted.</p>
+    </div>
+
+</body>
+
+</html>
